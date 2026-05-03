@@ -16,3 +16,6 @@ Run tests:
 .venv/bin/pytest
 ```
 
+## License
+
+MIT

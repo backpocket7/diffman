@@ -1,3 +1,4 @@
+LICENSE
 README.md
 pyproject.toml
 src/diffman/__init__.py
@@ -12,6 +13,7 @@ src/diffman.egg-info/entry_points.txt
 src/diffman.egg-info/requires.txt
 src/diffman.egg-info/top_level.txt
 src/diffman/static/app.js
+src/diffman/static/favicon.png
 src/diffman/static/styles.css
 src/diffman/templates/_diff.html
 src/diffman/templates/index.html

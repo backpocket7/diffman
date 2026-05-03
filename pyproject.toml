@@ -7,6 +7,7 @@ name = "diffman"
 version = "0.1.0"
 description = "Local side-by-side text diff webapp"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
   "Flask>=3.0,<4",
@@ -29,4 +30,3 @@ diffman = ["templates/*.html", "static/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-
