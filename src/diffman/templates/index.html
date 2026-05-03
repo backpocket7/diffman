@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diffman</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body data-has-diff="{{ '1' if diff else '0' }}" data-saved-url="{{ saved_url }}">
+    <header class="topbar">
+      <div class="brand">
+        <img class="app-mark" src="{{ url_for('static', filename='favicon.png') }}" alt="" aria-hidden="true">
+        <h1>Diffman</h1>
+        {% if saved_url %}
+          <a class="home-link" href="{{ url_for('index') }}">Home</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="command-row">
+        <div class="actions" aria-label="Diff actions">
+          <button id="runButton" class="button primary" type="button">Run</button>
+          <button id="saveButton" class="button" type="button"{% if not diff %} disabled{% endif %}>Save</button>
+        </div>
+        <a id="savedLink" class="saved-link{% if not saved_url %} is-hidden{% endif %}" href="{{ saved_url }}">{{ saved_url }}</a>
+      </div>
+
+      <section class="editors" aria-label="Text inputs">
+        <article class="editor" data-side="left">
+          <div class="editor-header">
+            <h2>Left</h2>
+            <div class="source-toggle" role="radiogroup" aria-label="Left source">
+              <label><input type="radio" name="left-source" value="paste"{% if left_source.mode == "paste" %} checked{% endif %}>Paste</label>
+              <label><input type="radio" name="left-source" value="path"{% if left_source.mode == "path" %} checked{% endif %}>Path</label>
+            </div>
+          </div>
+          <div class="path-row">
+            <input id="leftPath" class="path-input" type="text" value="{{ left_source.path }}" placeholder="/absolute/path/to/source.txt" autocomplete="off">
+            <button id="leftImport" class="button compact" type="button">Import</button>
+          </div>
+          <textarea id="leftText" class="text-input" spellcheck="false">{{ left_text }}</textarea>
+          <p id="leftStatus" class="status" aria-live="polite"></p>
+        </article>
+
+        <article class="editor" data-side="right">
+          <div class="editor-header">
+            <h2>Right</h2>
+            <div class="source-toggle" role="radiogroup" aria-label="Right source">
+              <label><input type="radio" name="right-source" value="paste"{% if right_source.mode == "paste" %} checked{% endif %}>Paste</label>
+              <label><input type="radio" name="right-source" value="path"{% if right_source.mode == "path" %} checked{% endif %}>Path</label>
+            </div>
+          </div>
+          <div class="path-row">
+            <input id="rightPath" class="path-input" type="text" value="{{ right_source.path }}" placeholder="/absolute/path/to/source.txt" autocomplete="off">
+            <button id="rightImport" class="button compact" type="button">Import</button>
+          </div>
+          <textarea id="rightText" class="text-input" spellcheck="false">{{ right_text }}</textarea>
+          <p id="rightStatus" class="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section class="diff-shell" aria-label="Diff result">
+        <div id="globalStatus" class="global-status" aria-live="polite"></div>
+        <div id="diffView" class="diff-view">
+          {% if diff %}
+            {% include "_diff.html" %}
+          {% else %}
+            <div class="empty-state">Ready</div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

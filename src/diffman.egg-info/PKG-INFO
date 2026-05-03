@@ -1,0 +1,28 @@
+Metadata-Version: 2.4
+Name: diffman
+Version: 0.1.0
+Summary: Local side-by-side text diff webapp
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: Flask<4,>=3.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+
+# Diffman
+
+A local Flask webapp for side-by-side text diffs.
+
+## Development
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/flask --app diffman.app run --host 127.0.0.1 --port 5000
+```
+
+Run tests:
+
+```sh
+.venv/bin/pytest
+```
+

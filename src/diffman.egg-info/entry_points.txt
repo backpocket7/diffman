@@ -1,0 +1,2 @@
+[console_scripts]
+diffman = diffman.app:main

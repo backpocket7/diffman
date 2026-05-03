@@ -1,0 +1,28 @@
+<div class="diff-summary">
+  <span>{{ diff.stats.equal }} equal</span>
+  <span class="summary-delete">{{ diff.stats.deleted }} deleted</span>
+  <span class="summary-insert">{{ diff.stats.inserted }} inserted</span>
+  <span class="summary-replace">{{ diff.stats.substituted }} substituted</span>
+</div>
+
+{% if diff.rows %}
+  <div class="diff-table" role="table" aria-label="Side-by-side diff">
+    <div class="diff-head" role="row">
+      <div class="gutter" role="columnheader">#</div>
+      <div class="side-title" role="columnheader">Left</div>
+      <div class="gutter" role="columnheader">#</div>
+      <div class="side-title" role="columnheader">Right</div>
+    </div>
+    {% for row in diff.rows %}
+      <div class="diff-row diff-{{ row.kind }}" role="row">
+        <div class="gutter" role="cell">{{ row.left_no or "" }}</div>
+        <pre class="diff-cell left-cell" role="cell">{{ row.left_html|safe }}</pre>
+        <div class="gutter" role="cell">{{ row.right_no or "" }}</div>
+        <pre class="diff-cell right-cell" role="cell">{{ row.right_html|safe }}</pre>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">No lines</div>
+{% endif %}
+
